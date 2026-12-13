@@ -1,33 +1,75 @@
+# main.py - Gestion des étudiants (Partie 1 et 2)
 
-# ==========================================
-# PROJET : GESTION DES ETUDIANTS
-# PARTIE 1 : VARIABLES ET CONDITIONS
-# ==========================================
+etudiants = []
 
-print("======================================")
-print("       GESTION DES ETUDIANTS")
-print("======================================")
+while True:
+    print("\n========================================")
+    print("          GESTION DES ETUDIANTS")
+    print("========================================")
+    print("1. Enregistrer un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Quitter")
+    print("========================================")
+    choix = input("Votre choix : ").strip()
 
-# Saisie des informations de l'étudiant
-matricule = input("Entrez le matricule : ")
-nom = input("Entrez le nom : ")
-prenom = input("Entrez le prénom : ")
-age = int(input("Entrez l'âge : "))
-filiere = input("Entrez la filière (GELO, SRT, DevWeb) : ")
+    if choix == "1":
+        print("\n--- NOUVEL ETUDIANT ---")
+        matricule = input("Entrez le matricule : ").strip()
 
-# Vérification des informations
-if age >= 16:
-    if filiere in ("GELO", "SRT", "DevWeb"):
-        print("\nEtudiant enregistré avec succès !")
+        # Vérifier que le matricule n'existe pas déjà
+        doublon = False
+        for etudiant in etudiants:
+            if etudiant["matricule"] == matricule:
+                doublon = True
 
-        print("\n========== INFORMATIONS ==========")
-        print("Matricule :", matricule)
-        print("Nom :", nom)
-        print("Prénom :", prenom)
-        print("Âge :", age)
-        print("Filière :", filiere)
-        print("==================================")
+        if doublon:
+            print("Erreur : ce matricule existe déjà !")
+        else:
+            nom = input("Entrez le nom : ").strip()
+            prenom = input("Entrez le prénom : ").strip()
+            age_saisi = input("Entrez l'âge : ").strip()
+            filiere = input("Entrez la filière (GELO, SRT, DevWeb) : ").strip()
+
+            if not age_saisi.isdigit():
+                print("Erreur : l'âge doit être un nombre entier.")
+            elif int(age_saisi) < 16:
+                print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+            elif filiere not in ("GELO", "SRT", "DevWeb"):
+                print("Erreur : filière inconnue.")
+            else:
+                age = int(age_saisi)
+                nouvel_etudiant = {
+                    "matricule": matricule,
+                    "nom": nom,
+                    "prenom": prenom,
+                    "age": age,
+                    "filiere": filiere,
+                    "notes": {}
+                }
+                etudiants.append(nouvel_etudiant)
+                print(f"Succès : l'étudiant {nom} {prenom} a été enregistré !")
+
+                print("\n========================================")
+                print("          RÉSUMÉ DE L'ÉTUDIANT")
+                print("========================================")
+                print(f"Matricule : {matricule}")
+                print(f"Nom       : {nom}")
+                print(f"Prénom    : {prenom}")
+                print(f"Âge       : {age} ans")
+                print(f"Filière   : {filiere}")
+                print("========================================")
+
+    elif choix == "2":
+        print("\n--- LISTE DES ETUDIANTS ---")
+        if len(etudiants) == 0:
+            print("Aucun étudiant enregistré.")
+        else:
+            for etudiant in etudiants:
+                print(f"{etudiant['matricule']} - {etudiant['nom']} {etudiant['prenom']} - {etudiant['age']} ans - {etudiant['filiere']}")
+
+    elif choix == "3":
+        print("Merci d'avoir utilisé le programme !")
+        break
+
     else:
-        print("Erreur : filière non valide.")
-else:
-    print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
+        print("Choix invalide. Veuillez réessayer.")
