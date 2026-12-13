@@ -11,6 +11,7 @@ while True:
     print("2. Afficher les étudiants")
     print("3. Quitter")
     print("4. Afficher les filieres")
+    print("5. Rechercher un etudiant")
     print("========================================")
     choix = input("Votre choix : ").strip()
 
@@ -72,6 +73,19 @@ while True:
         print(f"\nNombre de filières : {len(filieres)}")
         for filiere in filieres:
             print(f"- {filiere}")
+    elif choix == "5":
+        recherche = input("Entrez le matricule à rechercher : ").strip()
+        trouve = False
+        for etudiant in etudiants:
+            if etudiant["matricule"] == recherche:
+                trouve = True
+                print(f"Matricule : {etudiant['matricule']}")
+                print(f"Nom       : {etudiant['nom']}")
+                print(f"Prénom    : {etudiant['prenom']}")
+                print(f"Âge       : {etudiant['age']} ans")
+                print(f"Filière   : {etudiant['filiere']}")
+        if not trouve:
+            print("Aucun étudiant trouvé avec ce matricule.")
     elif choix == "3":
         print("Merci d'avoir utilisé le programme !")
         break
