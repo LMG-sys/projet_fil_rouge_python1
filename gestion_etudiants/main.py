@@ -1,6 +1,7 @@
 # main.py - Gestion des étudiants (Partie 1 et 2)
 
 etudiants = []
+filieres = ("GELO", "SRT", "DevWeb")
 
 while True:
     print("\n========================================")
@@ -9,6 +10,7 @@ while True:
     print("1. Enregistrer un étudiant")
     print("2. Afficher les étudiants")
     print("3. Quitter")
+    print("4. Afficher les filieres")
     print("========================================")
     choix = input("Votre choix : ").strip()
 
@@ -34,7 +36,7 @@ while True:
                 print("Erreur : l'âge doit être un nombre entier.")
             elif int(age_saisi) < 16:
                 print("Erreur : l'âge doit être supérieur ou égal à 16 ans.")
-            elif filiere not in ("GELO", "SRT", "DevWeb"):
+            elif filiere not in filieres:
                 print("Erreur : filière inconnue.")
             else:
                 age = int(age_saisi)
@@ -66,7 +68,10 @@ while True:
         else:
             for etudiant in etudiants:
                 print(f"{etudiant['matricule']} - {etudiant['nom']} {etudiant['prenom']} - {etudiant['age']} ans - {etudiant['filiere']}")
-
+    elif choix == "4":
+        print(f"\nNombre de filières : {len(filieres)}")
+        for filiere in filieres:
+            print(f"- {filiere}")
     elif choix == "3":
         print("Merci d'avoir utilisé le programme !")
         break
