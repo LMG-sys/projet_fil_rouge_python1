@@ -12,8 +12,10 @@ while True:
     print("3. Quitter")
     print("4. Afficher les filieres")
     print("5. Rechercher un etudiant")
+    print("6. Afficher un etudiant par indice")
     print("========================================")
     choix = input("Votre choix : ").strip()
+
 
     if choix == "1":
         print("\n--- NOUVEL ETUDIANT ---")
@@ -86,9 +88,20 @@ while True:
                 print(f"Filière   : {etudiant['filiere']}")
         if not trouve:
             print("Aucun étudiant trouvé avec ce matricule.")
+    elif choix == "6":
+        indice = input("Indice de l'étudiant dans la liste : ").strip()
+        if indice.isdigit() and int(indice) < len(etudiants):
+            etudiant = etudiants[int(indice)]
+            print(f"Matricule : {etudiant['matricule']}")
+            print(f"Nom       : {etudiant['nom']}")
+            print(f"Prénom    : {etudiant['prenom']}")
+            print(f"Âge       : {etudiant['age']} ans")
+            print(f"Filière   : {etudiant['filiere']}")
+        else:
+            print("Indice invalide.")
     elif choix == "3":
         print("Merci d'avoir utilisé le programme !")
         break
 
     else:
-        print("Choix invalide. Veuillez réessayer.")
+         print("Choix invalide. Veuillez réessayer.") 
