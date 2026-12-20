@@ -16,6 +16,7 @@ while True:
     print("7. Vérifier si un étudiant appartient à la liste")
     print("8. Enregistrer les notes d'un étudiant")
     print("9. Generer le bulletin d'un etudiant")
+    print("10. Afficher les statistiques de la classe")
     print("========================================")
     choix = input("Votre choix : ").strip()
 
@@ -167,5 +168,29 @@ while True:
                 else:
                     print("Décision : AJOURNE")
             print("========================================")
+            
+    elif choix == "10":
+        evalues = [e for e in etudiants if len(e["notes"]) > 0]
+        moyennes = [(e, sum(e["notes"].values()) / len(e["notes"])) for e in evalues]
+        print("========================================")
+        print("        STATISTIQUES DE LA CLASSE")
+        print("========================================")
+        print(f"Nombre d'étudiants : {len(etudiants)}")
+        print(f"Étudiants évalués : {len(evalues)}")
+        if len(moyennes) == 0:
+            print("Aucune note enregistrée, statistiques impossibles.")
+        else:
+            admis = [m for m in moyennes if m[1] >= 10]
+            print(f"Étudiants admis : {len(admis)}")
+            print(f"Étudiants ajournés : {len(moyennes) - len(admis)}")
+            somme = sum(m[1] for m in moyennes)
+            print(f"Moyenne de la classe : {somme / len(moyennes):.2f}")
+            print(f"Meilleure moyenne : {max(m[1] for m in moyennes):.2f}")
+            print(f"Plus faible moyenne : {min(m[1] for m in moyennes):.2f}")
+            print("Étudiants ayant une moyenne >= 15 :")
+            for e, m in moyennes:
+                if m >= 15:
+                    print(f"- {e['prenom']} {e['nom']} : {m:.2f}")
+        print("========================================")        
     else:
         print("Choix invalide. Veuillez réessayer.")
