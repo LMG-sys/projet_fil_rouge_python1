@@ -1,4 +1,5 @@
-# main.py - Gestion des étudiants (parties 1 à 5)
+# main.py - Gestion des étudiants (parties 1 à 6)
+
 etudiants = []
 filieres = ("GELO", "SRT", "DevWeb")
 
@@ -13,12 +14,14 @@ while True:
     print("5. Rechercher un étudiant")
     print("6. Afficher un étudiant par indice")
     print("7. Vérifier si un étudiant appartient à la liste")
+    print("8. Enregistrer les notes d'un étudiant")
     print("========================================")
     choix = input("Votre choix : ").strip()
 
     if choix == "1":
         print("\n--- NOUVEL ETUDIANT ---")
         matricule = input("Entrez le matricule : ").strip()
+
         doublon = False
         for etudiant in etudiants:
             if etudiant["matricule"] == matricule:
@@ -102,6 +105,27 @@ while True:
                 appartient = True
         if appartient:
             print("Oui, cet étudiant appartient à la liste.")
-
-else:
+        else:
             print("Non, cet étudiant n'appartient pas à la liste.")
+
+    elif choix == "8":
+        matricule = input("Matricule de l'étudiant : ").strip()
+        trouve = None
+        for etudiant in etudiants:
+            if etudiant["matricule"] == matricule:
+                trouve = etudiant
+        if trouve is None:
+            print("Aucun étudiant trouvé avec ce matricule.")
+        else:
+            notes = {}
+            for matiere in ("Python", "Mathématiques", "Anglais"):
+                note = float(input(f"Note de {matiere} (0 à 20) : "))
+                while note < 0 or note > 20:
+                    note = float(input(f"Note invalide. Note de {matiere} (0 à 20) : "))
+                notes[matiere] = note
+            trouve["notes"] = notes
+            moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
+            print(f"Moyenne de {trouve['prenom']} {trouve['nom']} : {moyenne:.2f}")
+
+    else:
+        print("Choix invalide. Veuillez réessayer.")
