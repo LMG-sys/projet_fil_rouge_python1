@@ -15,6 +15,7 @@ while True:
     print("6. Afficher un étudiant par indice")
     print("7. Vérifier si un étudiant appartient à la liste")
     print("8. Enregistrer les notes d'un étudiant")
+    print("9. Generer le bulletin d'un etudiant")
     print("========================================")
     choix = input("Votre choix : ").strip()
 
@@ -135,5 +136,36 @@ while True:
             moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
             print(f"Moyenne de {trouve['prenom']} {trouve['nom']} : {moyenne:.2f}")
 
+    elif choix == "9":
+        matricule = input("Matricule de l'étudiant : ").strip()
+        trouve = None
+        for etudiant in etudiants:
+            if etudiant["matricule"] == matricule:
+                trouve = etudiant
+        if trouve is None:
+            print("Aucun étudiant trouvé avec ce matricule.")
+        else:
+            print("========================================")
+            print("            BULLETIN DE NOTES")
+            print("========================================")
+            print(f"Matricule : {trouve['matricule']}")
+            print(f"Nom       : {trouve['nom']}")
+            print(f"Prénom    : {trouve['prenom']}")
+            print("----------------------------------------")
+            print("Matières               Notes")
+            print("----------------------------------------")
+            if len(trouve["notes"]) == 0:
+                print("Aucune note enregistrée pour cet étudiant.")
+            else:
+                for matiere, note in trouve["notes"].items():
+                    print(f"{matiere:<22}{note:>5}")
+                moyenne = sum(trouve["notes"].values()) / len(trouve["notes"])
+                print("----------------------------------------")
+                print(f"Moyenne générale       {moyenne:.2f}")
+                if moyenne >= 10:
+                    print("Décision : ADMIS")
+                else:
+                    print("Décision : AJOURNE")
+            print("========================================")
     else:
         print("Choix invalide. Veuillez réessayer.")
