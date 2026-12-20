@@ -119,9 +119,17 @@ while True:
         else:
             notes = {}
             for matiere in ("Python", "Mathématiques", "Anglais"):
-                note = float(input(f"Note de {matiere} (0 à 20) : "))
-                while note < 0 or note > 20:
-                    note = float(input(f"Note invalide. Note de {matiere} (0 à 20) : "))
+                note = None
+                while note is None:
+                    saisie = input(f"Note de {matiere} (0 à 20) : ").strip()
+                    try:
+                        valeur = float(saisie)
+                        if 0 <= valeur <= 20:
+                            note = valeur
+                        else:
+                            print("Erreur : la note doit être entre 0 et 20.")
+                    except ValueError:
+                        print("Erreur : saisissez un nombre.")
                 notes[matiere] = note
             trouve["notes"] = notes
             moyenne = (notes["Python"] + notes["Mathématiques"] + notes["Anglais"]) / 3
